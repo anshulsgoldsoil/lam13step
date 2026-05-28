@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Acre Hub - Land Acquisition Sales Process</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-green: #1A472A;
+            --gold: #C4A22F;
+            --light-gold: #D4B23F;
+            --dark-gold: #A8901F;
+            --forest-green: #2D5A3D;
+            --cream: #F5F0E1;
+            --white: #FFFFFF;
+            --dark-gray: #333333;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--white);
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Header */
+        .header {
+            background: var(--dark-green);
+            color: var(--gold);
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header h2 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.5rem;
+            color: var(--cream);
+            font-weight: normal;
+        }
+
+        .header p {
+            color: var(--cream);
+            margin-top: 15px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 8px 20px;
+            border: 1px solid var(--gold);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .back-link:hover {
+            background: var(--gold);
+            color: var(--dark-green);
+        }
+
+        /* Key Principle Banner */
+        .principle-banner {
+            background: var(--cream);
+            border-left: 6px solid var(--gold);
+            padding: 20px 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            font-size: 1.1rem;
+        }
+
+        .principle-banner strong {
+            color: var(--dark-green);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Phase Headers */
+        .phase-header {
+            background: var(--dark-green);
+            color: var(--gold);
+            padding: 15px 25px;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.2rem;
+            margin: 30px 0 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .phase-header.closing {
+            background: var(--gold);
+            color: var(--dark-green);
+        }
+
+        /* Flow Container */
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        /* Step Cards */
+        .step-card {
+            background: var(--white);
+            border: 2px solid var(--dark-green);
+            border-radius: 12px;
+            padding: 20px 25px;
+            width: 100%;
+            max-width: 600px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .step-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(26, 71, 42, 0.2);
+            border-color: var(--gold);
+        }
+
+        .step-card.active {
+            border-color: var(--gold);
+            box-shadow: 0 8px 25px rgba(196, 162, 47, 0.3);
+        }
+
+        .step-card.key-step {
+            border-color: var(--gold);
+            border-width: 3px;
+            background: linear-gradient(135deg, var(--white) 0%, var(--cream) 100%);
+        }
+
+        .step-card.link-card {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+            border-color: var(--gold);
+        }
+
+        .step-card.link-card:hover {
+            background: var(--gold);
+        }
+
+        .step-card.link-card:hover .step-title,
+        .step-card.link-card:hover .step-subtitle,
+        .step-card.link-card:hover .step-icon {
+            color: var(--dark-green);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .step-number {
+            background: var(--dark-green);
+            color: var(--gold);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .step-card.key-step .step-number,
+        .step-card.link-card .step-number {
+            background: var(--gold);
+            color: var(--dark-green);
+        }
+
+        .step-title {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.3rem;
+            color: var(--dark-green);
+        }
+
+        .step-subtitle {
+            color: var(--dark-gray);
+            font-size: 0.95rem;
+            margin-left: 55px;
+        }
+
+        .step-icon {
+            font-size: 1.5rem;
+            margin-left: auto;
+        }
+
+        /* Arrow Connector */
+        .arrow-connector {
+            width: 4px;
+            height: 30px;
+            background: var(--dark-green);
+            position: relative;
+        }
+
+        .arrow-connector::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 12px solid var(--dark-green);
+        }
+
+        /* Expanded Content */
+        .step-content {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--cream);
+            animation: slideDown 0.3s ease;
+        }
+
+        .step-content.show {
+            display: block;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .script-box {
+            background: var(--cream);
+            border-left: 4px solid var(--gold);
+            padding: 15px 20px;
+            margin: 15px 0;
+            font-style: italic;
+            color: var(--dark-gray);
+        }
+
+        .script-box::before {
+            content: '💬 SCRIPT:';
+            display: block;
+            font-style: normal;
+            font-weight: bold;
+            color: var(--dark-green);
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+
+        .questions-list {
+            background: var(--white);
+            border: 1px solid var(--cream);
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .questions-list h4 {
+            color: var(--dark-green);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .questions-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .questions-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--cream);
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .questions-list li:last-child {
+            border-bottom: none;
+        }
+
+        .questions-list li::before {
+            content: '•';
+            color: var(--gold);
+            font-weight: bold;
+            position: absolute;
+            left: 5px;
+        }
+
+        .tip-box {
+            background: var(--forest-green);
+            color: var(--white);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .tip-box strong {
+            color: var(--gold);
+        }
+
+        /* DSM Table */
+        .dsm-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        .dsm-table th {
+            background: var(--dark-green);
+            color: var(--gold);
+            padding: 12px;
+            text-align: left;
+        }
+
+        .dsm-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--cream);
+        }
+
+        .dsm-table tr:nth-child(even) {
+            background: var(--cream);
+        }
+
+        /* FAB Table Styles */
+        .fab-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        .fab-table th {
+            background: var(--dark-green);
+            color: var(--gold);
+            padding: 15px;
+            text-align: left;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1rem;
+        }
+
+        .fab-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--cream);
+            vertical-align: top;
+        }
+
+        .fab-table tr:nth-child(even) {
+            background: var(--cream);
+        }
+
+        .fab-table tr:hover {
+            background: rgba(196, 162, 47, 0.1);
+        }
+
+        /* Clickable FAB row → links to another page */
+        .fab-table tr.fab-row-link {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .fab-table tr.fab-row-link td {
+            border-left: 4px solid var(--gold);
+        }
+
+        .fab-table tr.fab-row-link td:first-child {
+            border-left: 4px solid var(--gold);
+        }
+
+        .fab-table tr.fab-row-link:hover {
+            background: rgba(196, 162, 47, 0.2);
+        }
+
+        .fab-table tr.fab-row-link .feature-name::after {
+            content: ' →';
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .fab-row-link-hint {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--dark-green);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-top: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .fab-number {
+            background: var(--gold);
+            color: var(--dark-green);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .feature-name {
+            font-weight: bold;
+            color: var(--dark-green);
+        }
+
+        .dsm-tag {
+            display: inline-block;
+            background: var(--forest-green);
+            color: var(--white);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin: 2px;
+        }
+
+        /* Isolation Loop Section */
+        .isolation-wrapper {
+            background: var(--cream);
+            border: 3px solid var(--gold);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .isolation-wrapper::before {
+            content: '🔄 ISOLATION LOOP';
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            background: var(--gold);
+            color: var(--dark-green);
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+
+        .isolation-description {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--dark-green);
+            font-size: 1.1rem;
+        }
+
+        .isolation-steps {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .isolation-step {
+            background: var(--white);
+            border: 2px solid var(--dark-green);
+            border-radius: 10px;
+            padding: 15px 20px;
+            text-align: center;
+            min-width: 150px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .isolation-step:hover {
+            border-color: var(--gold);
+            transform: scale(1.05);
+        }
+
+        .isolation-arrow {
+            color: var(--dark-green);
+            font-size: 1.5rem;
+        }
+
+        .isolation-center {
+            background: var(--gold);
+            color: var(--dark-green);
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .isolation-center:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(196, 162, 47, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 15px rgba(196, 162, 47, 0);
+            }
+        }
+
+        .isolation-center .emoji {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .isolation-detail {
+            display: none;
+            background: var(--white);
+            border: 2px solid var(--gold);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 25px;
+            animation: slideDown 0.3s ease;
+        }
+
+        .isolation-detail.show {
+            display: block;
+        }
+
+        .isolation-detail h4 {
+            color: var(--dark-green);
+            font-family: Georgia, 'Times New Roman', serif;
+            margin-bottom: 15px;
+        }
+
+        /* Key Principles */
+        .principles-section {
+            background: var(--dark-green);
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        .principles-section h2 {
+            color: var(--gold);
+            font-family: Georgia, 'Times New Roman', serif;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .principle-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            transition: transform 0.3s ease;
+        }
+
+        .principle-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .principle-card h3 {
+            color: var(--gold);
+            font-family: Georgia, 'Times New Roman', serif;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .principle-card p {
+            color: var(--dark-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--cream);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 0;
+        }
+
+        .footer p {
+            color: var(--dark-green);
+            margin: 5px 0;
+        }
+
+        .footer .tagline {
+            color: var(--gold);
+            font-style: italic;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+
+        .click-hint {
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-align: center;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+        /* 4-Step Process Page */
+        .process-intro {
+            background: var(--cream);
+            border-left: 6px solid var(--gold);
+            padding: 25px 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .process-intro h3 {
+            color: var(--dark-green);
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .process-intro p {
+            color: var(--dark-gray);
+            font-size: 1rem;
+        }
+
+        .process-timeline {
+            max-width: 950px;
+            margin: 40px auto;
+            position: relative;
+        }
+
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 60px;
+            top: 30px;
+            bottom: 30px;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--gold), var(--dark-green));
+            border-radius: 2px;
+        }
+
+        .process-step {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .process-number-wrap {
+            flex-shrink: 0;
+            width: 120px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .process-number {
+            background: var(--dark-green);
+            color: var(--gold);
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 2rem;
+            font-weight: bold;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid var(--gold);
+            box-shadow: 0 4px 15px rgba(26, 71, 42, 0.3);
+        }
+
+        .process-card {
+            flex: 1;
+            background: var(--white);
+            border: 2px solid var(--dark-green);
+            border-radius: 12px;
+            padding: 25px 30px;
+            transition: all 0.3s ease;
+        }
+
+        .process-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(26, 71, 42, 0.2);
+            border-color: var(--gold);
+        }
+
+        .process-title {
+            color: var(--dark-green);
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+
+        .process-subtitle {
+            color: var(--gold);
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--cream);
+        }
+
+        .process-items {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .process-item {
+            padding: 14px 18px;
+            background: var(--cream);
+            border-left: 4px solid var(--gold);
+            border-radius: 0 6px 6px 0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .process-item strong {
+            color: var(--dark-green);
+            display: block;
+            margin-bottom: 4px;
+            font-size: 1rem;
+        }
+
+        .process-cta {
+            background: var(--dark-green);
+            color: var(--gold);
+            text-align: center;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 950px;
+            margin: 40px auto;
+        }
+
+        .process-cta h3 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .process-cta p {
+            color: var(--cream);
+            font-size: 0.95rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header h2 {
+                font-size: 1.2rem;
+            }
+
+            .step-card {
+                padding: 15px;
+            }
+
+            .step-title {
+                font-size: 1.1rem;
+            }
+
+            .isolation-steps {
+                flex-direction: column;
+            }
+
+            .isolation-center {
+                width: 100px;
+                height: 100px;
+                font-size: 0.75rem;
+            }
+
+            .isolation-arrow {
+                transform: rotate(90deg);
+            }
+
+            .fab-table {
+                font-size: 0.85rem;
+            }
+
+            .fab-table th, .fab-table td {
+                padding: 10px;
+            }
+
+            .process-timeline::before {
+                left: 30px;
+            }
+
+            .process-step {
+                gap: 15px;
+            }
+
+            .process-number-wrap {
+                width: 60px;
+            }
+
+            .process-number {
+                width: 60px;
+                height: 60px;
+                font-size: 1.2rem;
+                border-width: 3px;
+            }
+
+            .process-card {
+                padding: 18px 20px;
+            }
+
+            .process-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== MAIN SALES PROCESS PAGE ==================== -->
+    <div id="main-page" class="page active">
+        <!-- Header -->
+        <header class="header">
+            <h1>THE ACRE HUB</h1>
+            <h2>Land Acquisition Sales Process</h2>
+            <p>The 13-Step Framework for Closing More Deals | A GoldSoil Realty Investments Internal Document</p>
+        </header>
+
+        <!-- Key Principle -->
+        <div class="principle-banner">
+            <strong>🔑 Key Principle:</strong> Price is rarely the real issue. Your job is to uncover the seller's true motivation, match it with the right service from our portfolio, and guide them to a decision.
+        </div>
+
+        <div class="container">
+            <!-- Setup Phase -->
+            <div class="phase-header">
+                🟢 SETUP PHASE
+            </div>
+
+            <div class="flow-container">
+                <!-- Step 1 -->
+                <div class="step-card" onclick="toggleStep(this)">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <div class="step-title">ATTITUDE</div>
+                        <div class="step-icon">🧠</div>
+                    </div>
+                    <div class="step-subtitle">Your mindset before you dial</div>
+                    <div class="step-content">
+                        <p>Your mindset going into every call determines your outcome.</p>
+                        <div class="questions-list">
+                            <h4>BEFORE EVERY CALL:</h4>
+                            <ul>
+                                <li>Clear your head of the last call – fresh opportunity</li>
+                                <li>Review property details and qualification notes</li>
+                                <li>Know your numbers: offer, ceiling, LDS score, shortcomings</li>
+                                <li>Commit to following the process – don't skip steps</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow-connector"></div>
+
+                <!-- Step 2 -->
+                <div class="step-card" onclick="toggleStep(this)">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <div class="step-title">GREETING</div>
+                        <div class="step-icon">👋</div>
+                    </div>
+                    <div class="step-subtitle">Identify yourself + anchor to property</div>
+                    <div class="step-content">
+                        <p>Identify yourself, the company, and anchor them to their specific property immediately.</p>
+                        <div class="script-box">
+                            "Hey (Seller), this is (Your Name) with The Acre Hub calling about your (X) acres in (County/Area). Do you have a few minutes?"
+                        </div>
+                        <div class="tip-box">
+                            <strong>WHY ANCHOR TO PROPERTY:</strong> Mentioning acreage and location tells them this isn't a generic sales call – you know their specific situation.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Discovery Phase -->
+            <div class="phase-header">
+                🟢 DISCOVERY PHASE
+            </div>
+
+            <div class="flow-container">
+                <div class="arrow-connector"></div>
+
+                <!-- Step 3 -->
+                <div class="step-card" onclick="toggleStep(this)">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <div class="step-title">FACT FINDING</div>
+                        <div class="step-icon">🔍</div>
+                    </div>
+                    <div class="step-subtitle">Surface-level discovery</div>
+                    <div class="step-content">
+                        <p>Surface-level discovery. Collect facts, not emotions (yet).</p>
+                        <div class="questions-list">
+                            <h4>QUESTIONS:</h4>
+                            <ul>
+                                <li>"How long have you owned this property?"</li>
+                                <li>"Are you the sole owner?"</li>
+                                <li>"Is it currently listed with a realtor?"</li>
+                                <li>"Are property taxes current?"</li>
+                                <li>"Have you had any other offers?"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow-connector"></div>
+
+                <!-- Step 4 - KEY STEP -->
+                <div class="step-card key-step" onclick="toggleStep(this)">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <div class="step-title">DSM (Dominant Selling Motive)</div>
+                        <div class="step-icon">⭐</div>
+                    </div>
+                    <div class="step-subtitle">THE KEY STEP – Uncover the real reason they want to sell</div>
+                    <div class="step-content">
+                        <div class="tip-box">
+                            <strong>⚠️ THIS IS THE MOST CRITICAL STEP.</strong> The DSM is the REAL, emotional reason they want to sell – often unspoken. Price is almost NEVER the true DSM.
+                        </div>
+                        <div class="script-box">
+                            "What's making you consider selling the property right now?"<br><br>
+                            Then <strong>LISTEN</strong>. Don't interrupt. Let them talk.
+                        </div>
+                        <h4 style="color: var(--dark-green); margin: 20px 0 15px;">Common Land Seller DSMs:</h4>
+                        <table class="dsm-table">
+                            <tr>
+                                <th>DSM</th>
+                                <th>What They Say</th>
+                                <th>What They Mean</th>
+                            </tr>
+                            <tr>
+                                <td>💸 Tax burden</td>
+                                <td>"I'm tired of paying taxes on it"</td>
+                                <td>I'm losing money every year</td>
+                            </tr>
+                            <tr>
+                                <td>🏠 Inherited</td>
+                                <td>"My parents left it to me"</td>
+                                <td>I don't want the hassle</td>
+                            </tr>
+                            <tr>
+                                <td>🚫 Plans fell through</td>
+                                <td>"We were going to build but..."</td>
+                                <td>Life changed, need to move on</td>
+                            </tr>
+                            <tr>
+                                <td>💰 Need cash</td>
+                                <td>"Could use the money for..."</td>
+                                <td>Specific goal in mind</td>
+                            </tr>
+                            <tr>
+                                <td>📍 Out of state</td>
+                                <td>"I live in [other state] now"</td>
+                                <td>Can't manage, can't use it</td>
+                            </tr>
+                        </table>
+                        <div class="questions-list">
+                            <h4>FOLLOW-UP QUESTIONS TO DIG DEEPER:</h4>
+                            <ul>
+                                <li>"What were your original plans for it?"</li>
+                                <li>"Have you been out to see it recently?"</li>
+                                <li>"Is anything about it becoming a burden?"</li>
+                                <li>"If you sell, what would you do with the funds?"</li>
+                                <li>"Is there a timeline you're working with?"</li>
+                                <li>"What happens if you don't sell?"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow-connector"></div>
+
+                <!-- Step 5 -->
+                <div class="step-card" onclick="toggleStep(this)">
+                    <div class="step-header">
+                        <div class="step-number">5</div>
+                        <div class="step-title">APPRAISAL - KNOW YOUR SELLER</div>
+                        <div class="step-icon">📋</div>
+                    </div>
+                    <div class="step-subtitle">Know your seller before you pitch</div>
+                    <div class="step-content">
+                        <div class="tip-box">
+                            <strong>⚠️ You are appraising the SELLER, not the property.</strong> Understand their past experience with selling land or working with investors.
+                        </div>
+                        <div class="questions-list">
+                            <h4>QUESTIONS:</h4>
+                            <ul>
+                                <li>"Have you ever sold land before?"</li>
+                                <li>"Have you worked with investors in the past?"</li>
+                                <li>"What was that experience like?"</li>
+                            </ul>
+                        </div>
+                        <table class="dsm-table">
+                            <tr>
+                                <th>Experience Level</th>
+                                <th>Your Approach</th>
+                            </tr>
+                            <tr>
+                                <td><strong>NEVER</strong> done this</td>
+                                <td>Need MORE credibility. Emphasize dedicated team, step-by-step process, hand-holding.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>HAS</strong> experience</td>
+                                <td>Move faster, but expect tougher questions. Focus on what makes you DIFFERENT.</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Presentation Phase -->
+            <div class="phase-header">
+                🟢 PRESENTATION PHASE
+            </div>
+
+            <div class="flow-container">
+                <div class="arrow-connector"></div>
+
+                <!-- Step 6 - LINK TO FAB PAGE -->
+                <div class="step-card link-card" onclick="showPage('fab-page')">
+                    <div class="step-header">
+                        <div class="step-number">6</div>
+                        <div class="step-title">FAB SELECTION</div>
+                        <div class="step-icon">🎯</div>
+                    </div>
+                    <div class="step-subtitle">Match DSM to your service → Click to view all 11 FABs</div>
+                </div>
+
+                <div class="arrow-connector"></div>
+
+                <!-- Step 7 -->
+                <div class="step-card" onclick="toggleStep(this)">
+                    <div class="step-header">
+                        <div class="step-number">7</div>
+                        <div class="step-title">SERVICE WALK</div>
+                        <div class="step-icon">🎬</div>
+                    </div>
+                    <div class="step-subtitle">Walk them through the service</div>
+                    <div class="step-content">
+                        <p>Once you've selected the right feature, walk them through it. Don't just TELL them – SHOW them.</p>
+                        <div class="script-box">
+                            "Here's exactly how it works: Once you accept the offer, I'll email you the purchase agreement and we'll review it together – takes about 5 minutes. After you sign, our team handles the title search and works directly with the title company. We pay all closing costs. You don't have to do anything except sign – we can even send a mobile notary to you. After title clears, closing gets scheduled and you receive your funds."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arrow-connector"></div>
+
+                <!-- Step 8 -->
+                <div class="step-card key-step" onclick="toggleStep(this)">
+                    <div class="step-header">
+                        <div class="step-number">8</div>
+                        <div class="step-title">CREDIBILITY WALK</div>
+                        <div class="step-icon">⭐</div>
+                    </div>
+                    <div class="step-subtitle">Build trust BEFORE asking for the close</div>
+                    <div class="step-content">
+                        <p>Build trust <strong>BEFORE</strong> asking for the close. This dramatically increases your odds.</p>
+                        <div class="questions-list">
+                            <h4>CREDIBILITY POINTS TO HIT:</h4>
+                            <ul>
+                                <li>Years in business (7+ years)</li>
+                                <li>Track record of closed deals</li>
+                                <li>Reputable title companies we work with</li>
+                                <li>Dedicated in-house acquisitions team</li>
+                                <li>Customer testimonials</li>
+                                <li>Commitment to close – we ACTUALLY close, unlike others</li>
+                            </ul>
+                        </div>
+                        <div class="script-box">
+                            "The Acre Hub is known in the industry for making aggressive offers – often 20-50% more than other investors – and in many cases we offer market value depending on road access, utilities, and topography. We also close fast and actually get sellers paid – unlike some investors who get you to sign a contract, tie up your property, and never close."
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Closing Phase with Isolation Loop -->
+            <div class="phase-header closing">
+                🟡 CLOSING PHASE + ISOLATION LOOP
+            </div>
+
+            <!-- Isolation Loop Visual -->
+            <div class="isolation-wrapper">
+                <p class="isolation-description">
+                    <strong>Isolation is NOT a step — it's an overarching discipline</strong> that runs continuously from here through Close.<br>
+                    At every step, when you sense hesitation, isolate to the ONE objection before moving forward.
+                </p>
+
+                <div class="isolation-steps">
+                    <div class="isolation-step" onclick="toggleStep(this)">
+                        <strong>9. TRIAL CLOSE</strong><br>
+                        <span style="font-size: 0.85rem;">🌡️ Test the waters</span>
+                        <div class="step-content">
+                            <div class="questions-list">
+                                <h4>TRIAL CLOSE QUESTIONS:</h4>
+                                <ul>
+                                    <li>"On a scale of 1-10, how close are we?"</li>
+                                    <li>"What's a good email to send this over?"</li>
+                                    <li>"How would you like to get paid – check or wire?"</li>
+                                    <li>"What's your spouse's name and email?"</li>
+                                </ul>
+                            </div>
+                            <div class="script-box">
+                                <strong>ASSUMPTIVE CLOSE:</strong><br>
+                                "I'm sending you this contract right now. What's the best email?"
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="isolation-arrow">→</div>
+
+                    <div class="isolation-step" onclick="toggleStep(this)">
+                        <strong>10. WRITE UP</strong><br>
+                        <span style="font-size: 0.85rem;">📝 Draft the offer</span>
+                        <div class="step-content">
+                            <p>Write up the offer/contract. Do this while on the phone if possible – momentum matters.</p>
+                            <div class="script-box">
+                                "Let me write up the offer right now while we're on the phone. I'll take about 15 minutes to prepare the purchase agreement, then I'll call you back and we'll review it together."
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="isolation-arrow">→</div>
+
+                    <div class="isolation-step" onclick="toggleStep(this)">
+                        <strong>11. NEGOTIATION</strong><br>
+                        <span style="font-size: 0.85rem;">🤝 Handle pushback</span>
+                        <div class="step-content">
+                            <p>If there's pushback on price or terms, handle it here.</p>
+                            <div class="questions-list">
+                                <h4>KNOW YOUR NUMBERS:</h4>
+                                <ul>
+                                    <li><strong>Offer Amount</strong> → Your starting offer</li>
+                                    <li><strong>Ceiling</strong> → The MAX you're authorized to go</li>
+                                    <li><strong>LDS Score</strong> → How strong is the deal?</li>
+                                    <li><strong>Property Shortcomings</strong> → Use strategically</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="isolation-arrow">→</div>
+
+                    <div class="isolation-step" style="background: var(--dark-green); color: var(--gold);">
+                        <strong>12. CLOSE</strong><br>
+                        <span style="font-size: 0.85rem;">✅ Get the signature</span>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: center; margin-top: 25px;">
+                    <div class="isolation-center" onclick="toggleIsolation()">
+                        <div class="emoji">🔄</div>
+                        <div>ISOLATE</div>
+                        <div style="font-weight: normal; font-size: 0.75rem;">(Click for details)</div>
+                    </div>
+                </div>
+
+                <div class="isolation-detail" id="isolationDetail">
+                    <h4>💬 THE ISOLATION QUESTION:</h4>
+                    <div class="script-box">
+                        "Other than [the concern they mentioned], is there anything else holding you back from moving forward today?"
+                    </div>
+                    <div class="questions-list">
+                        <h4>VARIATIONS:</h4>
+                        <ul>
+                            <li>"If we could solve [X], would you be ready to move forward?"</li>
+                            <li>"Is [X] the only thing standing between us and getting this done?"</li>
+                            <li>"Let's say we figure out [X] – anything else that would stop you?"</li>
+                            <li>"What would need to happen for you to feel comfortable?"</li>
+                        </ul>
+                    </div>
+                    <h4 style="color: var(--dark-green); margin-top: 20px;">Example in Action:</h4>
+                    <table class="dsm-table">
+                        <tr>
+                            <td><strong>Seller:</strong></td>
+                            <td>"I need to talk to my wife first."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>You:</strong></td>
+                            <td>"I completely understand. Other than checking with your wife, is there anything else holding you back?"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Seller:</strong></td>
+                            <td>"No, that's really it."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>You:</strong></td>
+                            <td>"Perfect. So if your wife is on board, we're good to go? What's the best way to get her on a quick call with us?"</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Step 13 -->
+            <div class="flow-container">
+                <div class="arrow-connector"></div>
+
+                <div class="step-card" onclick="toggleStep(this)">
+                    <div class="step-header">
+                        <div class="step-number">13</div>
+                        <div class="step-title">DELIVERY & FOLLOW UP</div>
+                        <div class="step-icon">📦</div>
+                    </div>
+                    <div class="step-subtitle">Keep them informed and feeling good</div>
+                    <div class="step-content">
+                        <p>After the contract is signed, the relationship continues. Keep them informed and feeling good about their decision.</p>
+                        <div class="questions-list">
+                            <h4>FOLLOW UP ACTIONS:</h4>
+                            <ul>
+                                <li>Send automated thank-you email after signing</li>
+                                <li>Transaction coordinator reaches out within 24-48 hours</li>
+                                <li>Keep seller informed throughout title/closing process</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="click-hint">👆 Click any step to expand details</p>
+        </div>
+
+        <!-- Key Principles -->
+        <section class="principles-section">
+            <h2>🔑 KEY PRINCIPLES TO REMEMBER</h2>
+            <div class="principles-grid">
+                <div class="principle-card">
+                    <h3>1️⃣ Mismatch Kills Deals</h3>
+                    <p>If you don't match your service to their actual pain point, even the highest offer won't close. Price is rarely the issue.</p>
+                </div>
+                <div class="principle-card">
+                    <h3>2️⃣ Know Who You Can Serve</h3>
+                    <p>Not everyone is a fit. If someone wants market price AND 15-day close, that's not your service. Bow out nicely and move on.</p>
+                </div>
+                <div class="principle-card">
+                    <h3>3️⃣ DSM Is Everything</h3>
+                    <p>Figure out what they REALLY want. The spoken objection is often not the real issue. Dig deeper.</p>
+                </div>
+                <div class="principle-card">
+                    <h3>4️⃣ Credibility Before Trial Close</h3>
+                    <p>Don't try to close before you've built trust. Credibility walk should happen BEFORE trial close.</p>
+                </div>
+                <div class="principle-card">
+                    <h3>5️⃣ Isolation Is Continuous</h3>
+                    <p>From Credibility Walk through Close, constantly isolate to the ONE objection. Don't guess – ask.</p>
+                </div>
+                <div class="principle-card">
+                    <h3>6️⃣ Follow The Process</h3>
+                    <p>Each step builds on the previous one. Skipping steps significantly reduces your closing rate. Trust the process.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p><strong>The Acre Hub – Land Acquisition Sales Process v1.0</strong></p>
+            <p>A GoldSoil Realty Investments Internal Document</p>
+            <p>Adapted from Grant Cardone's Sales Methodology</p>
+            <p class="tagline">"Land Ownership Made Accessible"</p>
+        </footer>
+    </div>
+
+    <!-- ==================== FAB REFERENCE PAGE ==================== -->
+    <div id="fab-page" class="page">
+        <!-- Header -->
+        <header class="header">
+            <h1>FAB REFERENCE</h1>
+            <h2>Feature • Advantage • Benefit</h2>
+            <div class="back-link" onclick="showPage('main-page')">← Back to Sales Process</div>
+        </header>
+
+        <div class="container">
+            <!-- Full FAB Table -->
+            <table class="fab-table">
+                <thead>
+                    <tr>
+                        <th style="width: 5%;">#</th>
+                        <th style="width: 20%;">Feature</th>
+                        <th style="width: 35%;">Advantage</th>
+                        <th style="width: 40%;">Benefit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="fab-number">1</span></td>
+                        <td><span class="feature-name">Highest Cash Offers</span><br><br><span class="dsm-tag">💵 Price Focused</span></td>
+                        <td>Our offers are consistently at least 20% higher than those of our competitors.</td>
+                        <td>Sellers benefit directly by receiving more cash for their land, making our offer more attractive and competitive.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="fab-number">2</span></td>
+                        <td><span class="feature-name">90% of Closings in Less than 60 Days</span><br><br><span class="dsm-tag">⏰ Time Pressure</span></td>
+                        <td>Our streamlined closing process significantly reduces the time to close a deal compared to the industry standard of 12 months with a realtor.</td>
+                        <td>Sellers gain quicker access to their capital, allowing them to reinvest or utilize the funds sooner, effectively saving time and maximizing financial opportunities.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="fab-number">3</span></td>
+                        <td><span class="feature-name">Dedicated Team</span><br><br><span class="dsm-tag">😰 First Timer</span><span class="dsm-tag">🔧 Complex</span></td>
+                        <td>Our team, including Acquisitions Consultants, Land Underwriters, and Transaction Managers, is readily available to address any concerns or issues throughout the transaction.</td>
+                        <td>This dedicated support ensures that all potential obstacles are managed promptly, providing peace of mind and a smoother transaction experience for the seller.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="fab-number">4</span></td>
+                        <td><span class="feature-name">Reputable Local Title Companies</span><br><br><span class="dsm-tag">😟 Trust Issues</span></td>
+                        <td>We partner with well-respected title companies that prioritize the seller's interests, especially in resolving any title disputes and facilitating a smooth transaction.</td>
+                        <td>Ensures that the transaction is handled professionally and impartially, safeguarding the interests of all parties involved.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="fab-number">5</span></td>
+                        <td><span class="feature-name">Free Remote Closings</span><br><br><span class="dsm-tag">📍 Out of State</span></td>
+                        <td>Our closing processes are designed to be convenient and adaptable to the seller's schedule, allowing them to complete transactions remotely without additional costs.</td>
+                        <td>This not only saves the seller time and money but also provides the flexibility to manage the sale from anywhere, reducing stress and logistical complications.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="fab-number">6</span></td>
+                        <td><span class="feature-name">All Closing Costs Covered</span><br><br><span class="dsm-tag">💵 Price Focused</span></td>
+                        <td>We cover all expenses associated with the closing process, ensuring that there are no hidden or unexpected fees for the seller.</td>
+                        <td>Sellers enjoy financial relief and transparency, as they do not have to pay any out-of-pocket expenses during the sale, making the selling process more appealing.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="fab-number">7</span></td>
+                        <td><span class="feature-name">In-House Acquisitions Team</span><br><br><span class="dsm-tag">😰 First Timer</span></td>
+                        <td>Our in-house team serves as the primary point of communication between the seller and the title company, ensuring that all updates and progress reports are relayed promptly and accurately.</td>
+                        <td>Provides consistent and reliable updates, keeping the seller informed at every step and setting clear expectations about the timeline and outcome.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="fab-number">8</span></td>
+                        <td><span class="feature-name">7-Year Track Record in Ethical Business</span><br><br><span class="dsm-tag">😟 Trust Issues</span></td>
+                        <td>With over half a decade in the business, handling hundreds of transactions, our ethical practices have established a strong trust with clients.</td>
+                        <td>Demonstrates our reliability and commitment to ethical dealings, giving new clients confidence in our ability to handle their transactions with integrity.</td>
+                    </tr>
+                    <tr class="fab-row-link" onclick="showPage('process-page')">
+                        <td><span class="fab-number">9</span></td>
+                        <td><span class="feature-name">Defined and Hassle-Free Closing Process</span><br><br><span class="dsm-tag">😰 First Timer</span><br><span class="fab-row-link-hint">CLICK → 4-STEP PROCESS</span></td>
+                        <td>Our process is clearly outlined in a step-by-step format, designed to eliminate confusion and streamline the transaction.</td>
+                        <td>Sellers experience a straightforward and predictable process, minimizing stress and enhancing their overall satisfaction with the transaction.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="fab-number">10</span></td>
+                        <td><span class="feature-name">Subject Matter Experts (SME)</span><br><br><span class="dsm-tag">🔧 Complex</span></td>
+                        <td>Our team includes experts specialized in handling any type of property-related issues, ensuring that solutions are applied swiftly and efficiently.</td>
+                        <td>This expertise prevents delays in the closing process, securing the scheduled closing date and preventing potential financial and emotional strain.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="fab-number">11</span></td>
+                        <td><span class="feature-name">Commitment to Close</span><br><br><span class="dsm-tag">😟 Trust Issues</span></td>
+                        <td>We offer a firm commitment to close on the deal, reducing the risk of deals falling through due to buyer indecision or financial issues.</td>
+                        <td>This provides the seller with a higher level of security and reliability, minimizing the opportunity cost associated with prolonged or failed sales.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p><strong>The Acre Hub – FAB Reference v1.0</strong></p>
+            <p>A GoldSoil Realty Investments Internal Document</p>
+            <p class="tagline">"Land Ownership Made Accessible"</p>
+        </footer>
+    </div>
+
+    <!-- ==================== 4-STEP PROCESS PAGE ==================== -->
+    <div id="process-page" class="page">
+        <!-- Header -->
+        <header class="header">
+            <h1>THE 4-STEP PROCESS</h1>
+            <h2>From Qualification to Funded Close</h2>
+            <div class="back-link" onclick="showPage('main-page')">← Back to Sales Process</div>
+        </header>
+
+        <div class="container">
+            <!-- Intro -->
+            <div class="process-intro">
+                <h3>🎬 How To Use This On The Call</h3>
+                <p>This is the process the seller is buying into when they say yes. Walk them through it during your Service Walk — don't just <em>tell</em> them how it works, <em>show</em> them. The more clearly they see the path from contract to funds in their account, the more confidence they have in moving forward.</p>
+            </div>
+
+            <!-- Service Walk Script -->
+            <div class="script-box" style="max-width: 950px; margin: 0 auto 40px;">
+                "Here's exactly how it works: Once you accept the offer, I'll email you the purchase agreement and we'll review it together – takes about 5 minutes. After you sign, our team handles the title search and works directly with the title company. We pay all closing costs. You don't have to do anything except sign – we can even send a mobile notary to you. After title clears, closing gets scheduled and you receive your funds."
+            </div>
+
+            <!-- Timeline -->
+            <div class="process-timeline">
+
+                <!-- Step .01 -->
+                <div class="process-step">
+                    <div class="process-number-wrap">
+                        <div class="process-number">.01</div>
+                    </div>
+                    <div class="process-card">
+                        <h3 class="process-title">Property Assessment</h3>
+                        <div class="process-subtitle">Qualification + Underwriting → Cash Offer Prepared</div>
+                        <div class="process-items">
+                            <div class="process-item">
+                                <strong>Understanding the Seller's Situation</strong>
+                                The Land Intake Manager (LIM) connects with the seller to understand their situation and the property they wish to sell. This step is referred to as "Qualification."
+                            </div>
+                            <div class="process-item">
+                                <strong>Appointment Scheduling</strong>
+                                An appointment is set for the same or next day to finalize the discussion.
+                            </div>
+                            <div class="process-item">
+                                <strong>Property Analysis</strong>
+                                The LIM collaborates with the Underwriting Team of Land Experts to analyze the property details, assess its market value, and prepare a fair cash offer for the seller.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step .02 -->
+                <div class="process-step">
+                    <div class="process-number-wrap">
+                        <div class="process-number">.02</div>
+                    </div>
+                    <div class="process-card">
+                        <h3 class="process-title">Contract Executed</h3>
+                        <div class="process-subtitle">Offer Presented + Walkthrough → Signatures</div>
+                        <div class="process-items">
+                            <div class="process-item">
+                                <strong>Offer Presentation</strong>
+                                Within 24 hours of qualifying the seller, the Land Acquisitions Manager (LAM) connects with the seller at the scheduled appointment.
+                            </div>
+                            <div class="process-item">
+                                <strong>Comprehensive Walkthrough</strong>
+                                The LAM explains not only the offer price but also the complete contract and value stack, ensuring the seller understands the benefits of working with The Acre Hub.
+                            </div>
+                            <div class="process-item">
+                                <strong>Contract Signing</strong>
+                                Once the seller is fully informed and agrees, the contract is signed and executed by both parties.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step .03 -->
+                <div class="process-step">
+                    <div class="process-number-wrap">
+                        <div class="process-number">.03</div>
+                    </div>
+                    <div class="process-card">
+                        <h3 class="process-title">Paperwork Processed</h3>
+                        <div class="process-subtitle">Title Company or Attorney Hired → Takes Lead on All Documentation</div>
+                        <div class="process-items">
+                            <div class="process-item">
+                                <strong>Escrow Account Setup</strong>
+                                Immediately after the contract is executed, an escrow account is opened with a title company or attorney, depending on the county and state.
+                            </div>
+                            <div class="process-item">
+                                <strong>Title Research</strong>
+                                The title company or attorney works with underwriters to pull all necessary paperwork and ensure the title is marketable for the buyer.
+                            </div>
+                            <div class="process-item">
+                                <strong>Due Diligence</strong>
+                                During this phase, the buyer conducts their own due diligence, including any land studies, to confirm the property is a sound investment.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step .04 -->
+                <div class="process-step">
+                    <div class="process-number-wrap">
+                        <div class="process-number">.04</div>
+                    </div>
+                    <div class="process-card">
+                        <h3 class="process-title">Deal Funded and Closed</h3>
+                        <div class="process-subtitle">Closing Coordinated → Seller Paid → Buyer Takes Possession</div>
+                        <div class="process-items">
+                            <div class="process-item">
+                                <strong>Closing Process</strong>
+                                Once all required activities are complete, the escrow officer or attorney facilitates the closing process.
+                            </div>
+                            <div class="process-item">
+                                <strong>Seller Funded</strong>
+                                The seller receives payment via their preferred method, ensuring a smooth transaction.
+                            </div>
+                            <div class="process-item">
+                                <strong>Buyer Takes Possession</strong>
+                                The buyer takes ownership of the property through a warranty deed, officially completing the transaction.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CTA / Reinforcement -->
+            <div class="process-cta">
+                <h3>🔑 Why This Matters On The Call</h3>
+                <p>Sellers don't sign because of price alone — they sign when they understand exactly what happens next. A clear walkthrough of these 4 phases removes uncertainty, builds credibility, and separates The Acre Hub from the investors who tie up properties and never close.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p><strong>The Acre Hub – 4-Step Process v1.0</strong></p>
+            <p>A GoldSoil Realty Investments Internal Document</p>
+            <p class="tagline">"Land Ownership Made Accessible"</p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleStep(element) {
+            const content = element.querySelector('.step-content');
+            if (content) {
+                const isShowing = content.classList.contains('show');
+                
+                // Close all other open steps
+                document.querySelectorAll('.step-content.show').forEach(el => {
+                    el.classList.remove('show');
+                    el.closest('.step-card, .isolation-step').classList.remove('active');
+                });
+                
+                // Toggle current step
+                if (!isShowing) {
+                    content.classList.add('show');
+                    element.classList.add('active');
+                }
+            }
+        }
+
+        function toggleIsolation() {
+            const detail = document.getElementById('isolationDetail');
+            detail.classList.toggle('show');
+        }
+
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
